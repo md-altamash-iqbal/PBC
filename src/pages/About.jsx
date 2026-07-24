@@ -1,12 +1,20 @@
 import AboutHero from "../components/about/AboutHero";
 import CompanyStory from "../components/about/CompanyStory";
+import Timeline from "../components/about/Timeline";
+import TeamSection from "../components/about/TeamSection";
+import WhyChooseUs from "../components/about/WhyChooseUs";
+import CTASection from "../components/about/CTASection";
 
 const About = () => {
   return (
-    <main className="min-h-screen">
+    <>
       <AboutHero />
       <CompanyStory />
-    </main>
+      <Timeline />
+      <TeamSection />
+      <WhyChooseUs />
+      <CTASection />
+    </>
   );
 };
 
