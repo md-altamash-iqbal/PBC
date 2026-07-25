@@ -8,6 +8,8 @@ import {
   ArrowRight,
 } from "lucide-react";
 
+import { Link } from "react-router-dom";
+
 const services = [
   {
     icon: <PencilRuler size={42} strokeWidth={1.5} />,
@@ -104,13 +106,15 @@ const ServiceSection = () => {
 
         <div className="flex justify-center mt-12">
 
-          <button className="bg-[#081B33] hover:bg-[#F4B400] hover:text-[#081B33] transition-all text-white px-10 py-4 rounded-md flex items-center gap-3 font-semibold">
+          <Link 
+          to='/services'
+          className="bg-[#081B33] hover:bg-[#F4B400] hover:text-[#081B33] transition-all text-white px-10 py-4 rounded-md flex items-center gap-3 font-semibold">
 
             MORE ALL SERVICES
 
             <ArrowRight size={18} />
 
-          </button>
+          </Link>
 
         </div>
 

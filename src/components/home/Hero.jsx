@@ -1,4 +1,5 @@
 import { ArrowRight, PhoneCall } from "lucide-react";
+import { Link } from "react-router-dom";
 import heroImage from "../../assets/hero/hero-bg.png";
 
 const Hero = () => {
@@ -36,53 +37,55 @@ const Hero = () => {
             </p>
 
             {/* Buttons */}
-
             <div className="flex gap-4 mt-7 flex-wrap">
-              <button className="bg-[#F4B400] hover:bg-[#dca000] text-[#081B33] font-semibold px-7 py-3 rounded-md flex items-center gap-3 transition duration-300">
+              <Link
+                to="/contact"
+                className="bg-[#F4B400] hover:bg-[#dca000] text-[#081B33] font-semibold px-7 py-3 rounded-md flex items-center gap-3 transition duration-300"
+              >
                 GET FREE CONSULTATION
                 <ArrowRight size={18} />
-              </button>
+              </Link>
 
-              <button className="border border-white hover:bg-white hover:text-[#081B33] text-white font-semibold px-8 py-4 rounded-md flex items-center gap-3 transition duration-300">
+              <Link
+                to="/projects"
+                className="border border-white hover:bg-white hover:text-[#081B33] text-white font-semibold px-8 py-4 rounded-md flex items-center gap-3 transition duration-300"
+              >
                 EXPLORE PROJECTS
                 <ArrowRight size={18} />
-              </button>
+              </Link>
             </div>
           </div>
         </div>
       </div>
 
-    {/* Floating Call Card */}
+      {/* Floating Call Card */}
 
-<div className="hidden lg:block absolute bottom-24 right-14 z-20">
-  <div className="bg-[#081B33] border border-[#F4B400] rounded-xl shadow-2xl px-7 pt-8 pb-6 min-w-[360px]">
+      <div className="hidden lg:block absolute bottom-24 right-14 z-20">
+        <div className="bg-[#081B33] border border-[#F4B400] rounded-xl shadow-2xl px-7 pt-8 pb-6 min-w-[360px]">
+          <div className="flex items-center gap-5">
+            {/* Icon */}
+            <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center flex-shrink-0">
+              <PhoneCall size={24} className="text-[#081B33]" />
+            </div>
 
-    <div className="flex items-center gap-5">
+            {/* Text */}
+            <div>
+              <p className="text-[#F4B400] font-medium text-sm">
+                Call Us Anytime
+              </p>
 
-      {/* Icon */}
-      <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center flex-shrink-0">
-        <PhoneCall size={24} className="text-[#081B33]" />
+              <a
+                href="tel:+919229451145"
+                className="text-4xl font-bold text-white mt-2 block hover:text-[#F4B400] transition"
+              >
+                92294 51145
+              </a>
+
+              <p className="text-gray-300 text-sm mt-2">We are open 24/7</p>
+            </div>
+          </div>
+        </div>
       </div>
-
-      {/* Text */}
-      <div>
-        <p className="text-[#F4B400] font-medium text-sm">
-          Call Us Anytime
-        </p>
-
-        <h2 className="text-4xl font-bold text-white mt-2">
-          9229451145
-        </h2>
-
-        <p className="text-gray-300 text-sm mt-2">
-          We are open 24/7
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-</div>
 
       {/* Blueprint Pattern */}
 
