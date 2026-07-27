@@ -1,4 +1,5 @@
 import ProjectCard from "./ProjectCard";
+import {Link} from "react-router-dom"
 
 import project1 from "../../assets/projects/project1.jpeg";
 import project2 from "../../assets/projects/project2.jpeg";
@@ -62,11 +63,13 @@ const ProjectSection = () => {
 
           </div>
 
-          <button className="mt-6 lg:mt-0 border border-white text-white hover:bg-[#F4B400] hover:text-[#081B33] transition px-8 py-3 rounded-md font-semibold">
+          <Link
+          to="/project"
+          className="mt-6 lg:mt-0 border border-white text-white hover:bg-[#F4B400] hover:text-[#081B33] transition px-8 py-3 rounded-md font-semibold">
 
             VIEW ALL PROJECTS
 
-          </button>
+          </Link>
 
         </div>
 

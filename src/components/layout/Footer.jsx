@@ -15,12 +15,12 @@ import {
 const Footer = () => {
   return (
     <footer className="bg-[#081B33] text-white">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-10 pb-5">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8">
 
-        <div className="flex flex-col lg:flex-row justify-between">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
 
           {/* Left Section */}
-          <div className="lg:w-[42%] mb-10 lg:mb-0">
+          <div>
 
             <div className="flex items-center gap-3 mb-5">
               <img
@@ -40,13 +40,13 @@ const Footer = () => {
               </div>
             </div>
 
-            <p className="text-sm text-gray-300 leading-7 max-w-md">
+            <p className="text-sm text-gray-300 leading-6 mt-4">
               Perfect Building Construction specializes in residential,
               commercial and infrastructure projects, delivering quality,
               innovation and excellence with complete customer satisfaction.
             </p>
 
-            <div className="flex gap-3 mt-6">
+            <div className="flex gap-2 mt-5">
 
               <a
                 href="#"
@@ -74,7 +74,7 @@ const Footer = () => {
           </div>
 
           {/* Right Section */}
-          <div className="lg:w-[54%] grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <>
 
             {/* Quick Links */}
 
@@ -84,7 +84,7 @@ const Footer = () => {
                 Quick Links
               </h3>
 
-              <ul className="space-y-2">
+              <ul className="space-y-1.5">
 
                 {[
                   "Home",
@@ -157,7 +157,7 @@ const Footer = () => {
                 Contact Us
               </h3>
 
-              <div className="space-y-4 text-sm">
+              <div className="space-y-3 text-sm">
 
                 <div className="flex gap-3">
 
@@ -225,11 +225,11 @@ const Footer = () => {
 
             </div>
 
-          </div>
+          </>
 
         </div>
 
-        <div className="border-t border-white/10 mt-8 pt-5">
+        <div className="border-t border-white/10 mt-6 pt-4">
 
           <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-400 gap-2">
 

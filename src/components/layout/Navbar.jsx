@@ -77,23 +77,6 @@ const Navbar = () => {
                 </a>
               </div>
             </li>
-
-            <li className="relative group cursor-pointer">
-              <div className="flex items-center gap-1 hover:text-[#F4B400]">
-                Pages
-                <ChevronDown size={16} />
-              </div>
-
-              <div className="absolute hidden group-hover:block bg-white shadow-xl rounded-lg w-52 top-10">
-                <a href="#" className="block px-5 py-3 hover:bg-gray-100">
-                  Testimonials
-                </a>
-
-                <a href="#" className="block px-5 py-3 hover:bg-gray-100">
-                  FAQ
-                </a>
-              </div>
-            </li>
           </ul>
 
           {/* Quote Button */}
