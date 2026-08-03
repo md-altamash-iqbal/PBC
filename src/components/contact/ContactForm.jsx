@@ -1,15 +1,17 @@
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
-import { ArrowRight, Send } from "lucide-react";
+import { Phone, Mail, MapPin, Send, ArrowRight, Building2 } from "lucide-react";
 
-const ContactForm = () => {
+const ContactSection = () => {
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
 
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
     service: "",
+    location: "",
     subject: "",
     message: "",
   });
@@ -35,170 +37,246 @@ const ContactForm = () => {
           email: formData.email,
           phone: formData.phone,
           service: formData.service,
+          location: formData.location,
           subject: formData.subject,
           message: formData.message,
         },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
       );
 
-      alert("✅ Message sent successfully!");
+      setStatus("✅ Your message has been sent successfully!");
 
       setFormData({
         name: "",
         email: "",
         phone: "",
         service: "",
+        location: "",
         subject: "",
         message: "",
       });
-    } catch (error) {
-      console.error(error);
-      alert("❌ Failed to send message. Please try again.");
+
+      setTimeout(() => {
+        setStatus("");
+      }, 5000);
+    } catch (err) {
+      console.error(err);
+
+      setStatus("❌ Failed to send message. Please try again.");
+
+      setTimeout(() => {
+        setStatus("");
+      }, 5000);
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
-
   return (
-    <section className="py-24 bg-[#F8FAFC]">
-      <div className="max-w-screen-xl mx-auto px-6">
+    <section className="py-24 bg-gray-100">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        {/* Heading */}
+        <div className="text-center mb-16">
+          <p className="text-[#F4B400] font-semibold uppercase tracking-[5px]">
+            Contact Us
+          </p>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <h2 className="text-4xl lg:text-5xl font-bold text-[#081B33] mt-4">
+            Let's Discuss Your Next Project
+          </h2>
 
-          {/* Left Image */}
+          <p className="max-w-2xl mx-auto mt-5 text-gray-600 leading-8">
+            Whether you're planning a residential, commercial, or industrial
+            project, our experts are ready to guide you from planning to
+            completion.
+          </p>
+        </div>
 
-          <div className="hidden lg:block">
-            <img
-              src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900"
-              alt="Construction"
-              className="rounded-2xl shadow-2xl h-[700px] w-full object-cover"
-            />
-          </div>
+        {/* Main Card */}
+        <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
+          <div className="grid lg:grid-cols-5">
+            {/* Left Panel */}
+            <div className="lg:col-span-2 bg-[#081B33] text-white p-10 lg:p-12">
+              <div className="w-20 h-20 rounded-full bg-[#F4B400] flex items-center justify-center mb-8">
+                <Building2 size={36} className="text-[#081B33]" />
+              </div>
 
-          {/* Contact Form */}
+              <h3 className="text-3xl font-bold">Build With Confidence</h3>
 
-          <div className="bg-white rounded-2xl shadow-xl p-10">
+              <p className="mt-5 text-gray-300 leading-8">
+                We provide complete construction solutions including planning,
+                architecture, structural design, turnkey execution, renovation,
+                and project management.
+              </p>
 
-            <p className="uppercase tracking-[4px] text-[#F4B400] font-semibold">
-              GET IN TOUCH
-            </p>
+              <div className="mt-10 space-y-8">
+                {/* Phone */}
+                <div className="flex gap-4">
+                  <Phone className="text-[#F4B400] flex-shrink-0 mt-1" />
 
-            <h2 className="text-4xl font-bold text-[#081B33] mt-4">
-              Send Us A Message
-            </h2>
+                  <div>
+                    <h4 className="font-semibold">Phone</h4>
 
-            <p className="mt-5 text-gray-600 leading-8">
-              Fill out the form below and our team will contact you as soon as
-              possible.
-            </p>
+                    <a
+                      href="tel:+919229451145"
+                      className="text-gray-300 hover:text-[#F4B400] transition"
+                    >
+                      +91 92294 51145
+                    </a>
+                  </div>
+                </div>
 
-            <form onSubmit={sendEmail} className="mt-10 space-y-6">
+                {/* Email */}
+                <div className="flex gap-4">
+                  <Mail className="text-[#F4B400] flex-shrink-0 mt-1" />
 
-              {/* Name & Email */}
+                  <div>
+                    <h4 className="font-semibold">Email</h4>
 
-              <div className="grid md:grid-cols-2 gap-6">
+                    <a
+                      href="mailto:perfectbuildingconstruction86@gmail.com"
+                      className="text-gray-300 hover:text-[#F4B400] transition break-all"
+                    >
+                      perfectbuildingconstruction86@gmail.com
+                    </a>
+                  </div>
+                </div>
+
+                {/* Office Address */}
+
+                <div className="flex gap-4">
+                  <MapPin className="text-[#F4B400] flex-shrink-0 mt-1" />
+
+                  <div>
+                    <h4 className="font-semibold">Office Address</h4>
+
+                    <p className="text-gray-300 leading-7">
+                      Perfect Building Construction
+                      <br />
+                      Shop No. 212, Laxmi Narayan Market
+                      <br />
+                      Near Ram Janki Chowk,
+                      <br />
+                      Badi Khagaul, Danapur
+                      <br />
+                      Patna, Bihar – 801105
+                      <br />
+                      India
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Panel */}
+            <div className="lg:col-span-3 p-10 lg:p-12">
+              <form onSubmit={sendEmail} className="space-y-6">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Full Name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                    className="border border-gray-300 rounded-xl px-5 py-4 focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition"
+                  />
+
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Email Address"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    className="border border-gray-300 rounded-xl px-5 py-4 focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition"
+                  />
+                </div>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Phone Number"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    required
+                    className="w-full border border-gray-300 rounded-xl px-5 py-4 bg-gray-50 hover:border-[#F4B400] focus:bg-white focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition-all duration-300"
+                  />
+
+                  <select
+                    name="service"
+                    value={formData.service}
+                    onChange={handleChange}
+                    required
+                    className="w-full border border-gray-300 rounded-xl px-5 py-4 bg-gray-50 hover:border-[#F4B400] focus:bg-white focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition-all duration-300"
+                  >
+                    <option value="">Select Service</option>
+                    <option>Residential Construction</option>
+                    <option>Commercial Construction</option>
+                    <option>Industrial Construction</option>
+                    <option>Architecture</option>
+                    <option>Interior Design</option>
+                    <option>Renovation</option>
+                    <option>Consultancy</option>
+                  </select>
+                </div>
 
                 <input
                   type="text"
-                  name="name"
-                  value={formData.name}
+                  name="location"
+                  placeholder="Project Location (City / Area)"
+                  value={formData.location}
                   onChange={handleChange}
-                  placeholder="Full Name"
                   required
-                  className="w-full border border-gray-300 rounded-lg px-5 py-4 outline-none focus:border-[#F4B400]"
+                  className="w-full border border-gray-300 rounded-xl px-5 py-4 bg-gray-50 hover:border-[#F4B400] focus:bg-white focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition-all duration-300"
                 />
 
                 <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
+                  type="text"
+                  name="subject"
+                  placeholder="Subject"
+                  value={formData.subject}
                   onChange={handleChange}
-                  placeholder="Email Address"
                   required
-                  className="w-full border border-gray-300 rounded-lg px-5 py-4 outline-none focus:border-[#F4B400]"
+                  className="w-full border border-gray-300 rounded-xl px-5 py-4 bg-gray-50 hover:border-[#F4B400] focus:bg-white focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition-all duration-300"
                 />
 
-              </div>
-
-              {/* Phone & Service */}
-
-              <div className="grid md:grid-cols-2 gap-6">
-
-                <input
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
+                <textarea
+                  rows={6}
+                  name="message"
+                  placeholder="Tell us about your project..."
+                  value={formData.message}
                   onChange={handleChange}
-                  placeholder="Phone Number"
                   required
-                  className="w-full border border-gray-300 rounded-lg px-5 py-4 outline-none focus:border-[#F4B400]"
+                  className="w-full border border-gray-300 rounded-xl px-5 py-4 resize-none focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition"
                 />
+                {status && (
+                  <div
+                    className={`rounded-xl px-4 py-3 text-sm font-medium ${
+                      status.includes("success")
+                        ? "bg-green-100 text-green-700 border border-green-200"
+                        : "bg-red-100 text-red-700 border border-red-200"
+                    }`}
+                  >
+                    {status}
+                  </div>
+                )}
 
-                <select
-                  name="service"
-                  value={formData.service}
-                  onChange={handleChange}
-                  required
-                  className="w-full border border-gray-300 rounded-lg px-5 py-4 outline-none focus:border-[#F4B400]"
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="bg-[#F4B400] hover:bg-[#081B33] hover:text-white text-[#081B33] px-8 py-4 rounded-xl font-semibold inline-flex items-center gap-3 transition-all duration-300"
                 >
-                  <option value="">Select Service</option>
-                  <option>Residential Construction</option>
-                  <option>Commercial Construction</option>
-                  <option>Architecture</option>
-                  <option>Interior Design</option>
-                  <option>Renovation</option>
-                  <option>Project Consultation</option>
-                </select>
-
-              </div>
-
-              {/* Subject */}
-
-              <input
-                type="text"
-                name="subject"
-                value={formData.subject}
-                onChange={handleChange}
-                placeholder="Subject"
-                required
-                className="w-full border border-gray-300 rounded-lg px-5 py-4 outline-none focus:border-[#F4B400]"
-              />
-
-              {/* Message */}
-
-              <textarea
-                rows="6"
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                placeholder="Tell us about your project..."
-                required
-                className="w-full border border-gray-300 rounded-lg px-5 py-4 outline-none resize-none focus:border-[#F4B400]"
-              />
-
-              {/* Button */}
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="inline-flex items-center gap-3 bg-[#F4B400] hover:bg-[#dca000] text-[#081B33] font-semibold px-8 py-4 rounded-lg transition duration-300 disabled:opacity-60"
-              >
-                <Send size={18} />
-
-                {loading ? "Sending..." : "SEND MESSAGE"}
-
-                <ArrowRight size={18} />
-              </button>
-
-            </form>
-
+                  <Send size={18} />
+                  {loading ? "Sending..." : "Send Message"}
+                  <ArrowRight size={18} />
+                </button>
+              </form>
+            </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );
 };
 
-export default ContactForm;
+export default ContactSection;

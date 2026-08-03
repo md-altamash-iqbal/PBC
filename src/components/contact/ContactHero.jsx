@@ -23,7 +23,7 @@ const ContactHero = () => {
       ></div>
 
       {/* Content */}
-      <div className="relative z-10 max-w-screen-xl mx-auto h-full px-6 flex items-center">
+      <div className="relative z-10 w-full h-full px-10 lg:px-20 flex items-center">
         <div className="max-w-3xl text-white">
 
           <p className="uppercase tracking-[4px] text-[#F4B400] font-semibold mb-5">
