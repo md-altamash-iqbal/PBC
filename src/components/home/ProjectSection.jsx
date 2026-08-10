@@ -2,10 +2,6 @@ import ProjectCard from "./ProjectCard";
 import { Link } from "react-router-dom";
 import { projects } from "../../data/projects";
 
-// import project1 from "../../assets/projects/project1.png";
-// import project2 from "../../assets/projects/project2.jpeg";
-// import project3 from "../../assets/projects/project3.jpeg";
-// import project4 from "../../assets/projects/project4.jpeg";
 
 const ProjectSection = () => {
   return (
