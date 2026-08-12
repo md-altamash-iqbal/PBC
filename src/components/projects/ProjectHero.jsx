@@ -19,7 +19,7 @@ const ProjectHero = () => {
       />
 
       {/* Left Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#081B33]/95 via-[#081B33]/80 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#081B33]/55 via-[#081B33]/55 to-transparent" />
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto h-full px-6 lg:px-8 flex items-center">

@@ -1,6 +1,6 @@
 import { ArrowRight, PhoneCall } from "lucide-react";
 import { Link } from "react-router-dom";
-import heroImage from "../../assets/hero/hero-bg.png";
+import heroImage from "../../assets/hero/gallery-hero.png";
 
 const Hero = () => {
   return (
@@ -11,7 +11,7 @@ const Hero = () => {
       }}
     >
       {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-[#081B33]/65"></div>
+      <div className="absolute inset-0 bg-[#081B33]/40"></div>
 
       {/* Hero Content */}
       <div className="relative z-10 max-w-screen-2xl mx-auto h-full px-6 lg:px-12">

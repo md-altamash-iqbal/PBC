@@ -8,7 +8,7 @@ const AboutHero = () => {
       style={{ backgroundImage: `url(${hero})` }}
     >
       {/* Dark Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#081B33]/95 via-[#081B33]/75 to-transparent"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-[#081B33]/55 via-[#081B33]/00 to-transparent"></div>
 
       <div className="relative max-w-screen-2xl mx-auto w-full px-6 lg:px-12">
         <div className="max-w-2xl">
