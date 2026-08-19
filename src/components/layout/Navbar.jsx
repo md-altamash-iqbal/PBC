@@ -2,9 +2,11 @@ import { NavLink } from "react-router-dom";
 import { useState } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import logo from "../../assets/Logo.png";
+import QuoteModal from "../quote/QuoteModal";
 
 const Navbar = () => {
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [quoteModal, setQuoteModal] = useState(false);
 
   const navLinks = [
     { name: "Home", path: "/" },
@@ -82,10 +84,23 @@ const Navbar = () => {
           {/* Quote Button */}
 
           <div className="hidden lg:flex w-1/4 justify-end">
-            <button className="bg-[#F4B400] hover:bg-[#e6a700] text-[#081B33] font-semibold px-7 py-3 rounded-md transition duration-300">
-              GET A QUOTE
-            </button>
-          </div>
+  <button
+    onClick={() => setQuoteModal(true)}
+    className="
+      bg-[#F4B400]
+      hover:bg-[#e6a700]
+      text-[#081B33]
+      font-semibold
+      px-7
+      py-3
+      rounded-md
+      transition
+      duration-300
+    "
+  >
+    GET A QUOTE
+  </button>
+</div>
 
           {/* Mobile */}
 
@@ -122,6 +137,12 @@ const Navbar = () => {
           </div>
         </div>
       )}
+      {/* Quote Modal */}
+      <QuoteModal
+        isOpen={quoteModal}
+        onClose={() => setQuoteModal(false)}
+      />
+
     </nav>
   );
 };
