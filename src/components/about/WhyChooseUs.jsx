@@ -8,7 +8,7 @@ import {
 const features = [
   {
     icon: <HardHat size={34} />,
-    title: "20+ Years Experience",
+    title: "5+ Years Experience",
     description:
       "Delivering residential and commercial construction with proven expertise.",
   },
@@ -34,8 +34,8 @@ const features = [
 
 const WhyChooseUs = () => {
   return (
-    <section className="py-28 bg-[#081B33] text-white">
-      <div className="max-w-screen-xl mx-auto px-6">
+    <section className="py-20 lg:py-24 bg-[#081B33] dark:bg-[#050D1A] text-white transition-colors duration-200">
+      <div className="container-pbc">
 
         <div className="text-center max-w-3xl mx-auto">
 

@@ -1,5 +1,6 @@
 import { FaLinkedinIn } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
+import { Link } from "react-router-dom";
 
 import director from "../../assets/team/director.png";
 import architect from "../../assets/team/architect.png";
@@ -12,24 +13,24 @@ const members = [
     role: "Managing Director",
     image: director,
     description:
-      "Leads the company with over 20 years of experience in residential and commercial construction.",
+      "Leads the company with extensive experience in residential and commercial construction.",
   },
   {
-    name: "Md Afzaal Iqbal",
+    name: "Design Division",
     role: "Chief Architect",
     image: architect,
     description:
       "Specializes in modern architecture, sustainable design and innovative planning.",
   },
   {
-    name: "Md Afzaal Iqbal",
+    name: "Execution Division",
     role: "Project Manager",
     image: manager,
     description:
       "Ensures projects are delivered on schedule while maintaining exceptional quality.",
   },
   {
-    name: "Md Afzaal Iqbal",
+    name: "Structural Division",
     role: "Senior Civil Engineer",
     image: engineer,
     description:
@@ -39,19 +40,19 @@ const members = [
 
 const TeamSection = () => {
   return (
-    <section className="py-24 bg-[#F8FAFC]">
-      <div className="max-w-screen-xl mx-auto px-6">
+    <section className="py-20 lg:py-24 bg-[#F8FAFC] dark:bg-[#0B1628] transition-colors duration-200">
+      <div className="container-pbc">
         {/* Heading */}
         <div className="text-center mb-16">
           <p className="uppercase tracking-[4px] text-[#F4B400] font-semibold">
             OUR LEADERSHIP
           </p>
 
-          <h2 className="text-4xl lg:text-5xl font-bold mt-4 text-[#081B33]">
+          <h2 className="text-4xl lg:text-5xl font-bold mt-4 text-[#081B33] dark:text-white">
             Meet Our <span className="text-[#F4B400]">Expert Team</span>
           </h2>
 
-          <p className="mt-6 max-w-3xl mx-auto text-gray-600 leading-8">
+          <p className="mt-6 max-w-3xl mx-auto text-gray-600 dark:text-slate-300 leading-8">
             Our experienced professionals combine technical expertise,
             innovative thinking and a commitment to excellence to deliver
             projects that exceed expectations.
@@ -59,47 +60,55 @@ const TeamSection = () => {
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {members.map((member, index) => (
             <div
               key={index}
-              className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl overflow-hidden transition-all duration-500 flex flex-col h-full"
+              className="group bg-white dark:bg-[#0F213B] border border-transparent dark:border-white/10 rounded-2xl shadow-md hover:shadow-xl overflow-hidden transition-all duration-300 flex flex-col h-full"
             >
               {/* Image */}
-              <div className="overflow-hidden">
+              <div className="overflow-hidden aspect-[4/3] bg-gray-100 dark:bg-[#081B33]">
                 <img
                   src={member.image}
                   alt={member.name}
-                  className="w-full h-[360px] object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
 
               {/* Content */}
-              <div className="p-6 flex flex-col flex-1">
-                <h3 className="text-2xl font-bold text-[#081B33]">
+              <div className="p-5 flex flex-col flex-1">
+                <h3 className="text-lg font-bold text-[#081B33] dark:text-white">
                   {member.name}
                 </h3>
 
-                <p className="text-[#F4B400] font-semibold mt-2">
+                <p className="text-[#F4B400] font-semibold text-sm mt-1">
                   {member.role}
                 </p>
 
                 {/* Gold Divider */}
-                <div className="w-14 h-1 bg-[#F4B400] rounded-full mt-4"></div>
+                <div className="w-10 h-1 bg-[#F4B400] rounded-full mt-3"></div>
 
-                <p className="text-gray-600 mt-5 leading-7 flex-1">
+                <p className="text-gray-600 dark:text-slate-300 text-sm mt-3.5 leading-6 flex-1">
                   {member.description}
                 </p>
 
                 {/* Social Buttons */}
-                <div className="flex gap-3 mt-6">
-                  <button className="w-10 h-10 rounded-full bg-[#081B33] text-white flex items-center justify-center hover:bg-[#F4B400] transition-colors duration-300">
-                    <FaLinkedinIn size={18} />
-                  </button>
+                <div className="flex gap-2.5 mt-5">
+                  <Link
+                    to="/contact"
+                    aria-label={`Connect with ${member.role}`}
+                    className="w-9 h-9 rounded-full bg-[#081B33] dark:bg-white/10 text-white flex items-center justify-center hover:bg-[#F4B400] hover:text-[#081B33] transition-colors duration-300"
+                  >
+                    <FaLinkedinIn size={16} />
+                  </Link>
 
-                  <button className="w-10 h-10 rounded-full bg-[#081B33] text-white flex items-center justify-center hover:bg-[#F4B400] transition-colors duration-300">
-                    <MdEmail size={18} />
-                  </button>
+                  <a
+                    href="mailto:perfectbuildingconstruction86@gmail.com"
+                    aria-label={`Email ${member.role}`}
+                    className="w-9 h-9 rounded-full bg-[#081B33] dark:bg-white/10 text-white flex items-center justify-center hover:bg-[#F4B400] hover:text-[#081B33] transition-colors duration-300"
+                  >
+                    <MdEmail size={16} />
+                  </a>
                 </div>
               </div>
             </div>

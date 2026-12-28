@@ -1,8 +1,11 @@
+import { useServices } from "../../context/useServices";
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { Phone, Mail, MapPin, Send, ArrowRight, Building2 } from "lucide-react";
+import { API_BASE_URL } from "../../config/api";
 
 const ContactSection = () => {
+  const { services } = useServices();
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState("");
 
@@ -25,13 +28,51 @@ const ContactSection = () => {
 
   const sendEmail = async (e) => {
     e.preventDefault();
-
     setLoading(true);
+    setStatus("");
+
+    try {
+      const apiRes = await fetch(`${API_BASE_URL}/api/v1/inquiries`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (apiRes.ok) {
+        setStatus("✅ Your message has been sent and saved successfully!");
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          service: "",
+          location: "",
+          subject: "",
+          message: "",
+        });
+        setLoading(false);
+        setTimeout(() => setStatus(""), 5000);
+        return;
+      }
+    } catch {
+      // Backend offline — fall through to EmailJS if configured
+    }
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus(
+        "⚠️ Could not reach the backend API and EmailJS is not configured. Please call +91 92294 51145 or email perfectbuildingconstruction86@gmail.com directly.",
+      );
+      setLoading(false);
+      return;
+    }
 
     try {
       await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        serviceId,
+        templateId,
         {
           name: formData.name,
           email: formData.email,
@@ -41,7 +82,7 @@ const ContactSection = () => {
           subject: formData.subject,
           message: formData.message,
         },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        publicKey,
       );
 
       setStatus("✅ Your message has been sent successfully!");
@@ -72,19 +113,19 @@ const ContactSection = () => {
     }
   };
   return (
-    <section className="py-24 bg-gray-100">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section className="py-20 lg:py-24 bg-[#F8FAFC] dark:bg-[#0B1628] transition-colors duration-200">
+      <div className="container-pbc">
         {/* Heading */}
         <div className="text-center mb-16">
           <p className="text-[#F4B400] font-semibold uppercase tracking-[5px]">
             Contact Us
           </p>
 
-          <h2 className="text-4xl lg:text-5xl font-bold text-[#081B33] mt-4">
+          <h2 className="text-4xl lg:text-5xl font-bold text-[#081B33] dark:text-white mt-4">
             Let's Discuss Your Next Project
           </h2>
 
-          <p className="max-w-2xl mx-auto mt-5 text-gray-600 leading-8">
+          <p className="max-w-2xl mx-auto mt-5 text-gray-600 dark:text-slate-300 leading-8">
             Whether you're planning a residential, commercial, or industrial
             project, our experts are ready to guide you from planning to
             completion.
@@ -92,7 +133,7 @@ const ContactSection = () => {
         </div>
 
         {/* Main Card */}
-        <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
+        <div className="bg-white dark:bg-[#0F213B] border border-transparent dark:border-white/10 rounded-3xl shadow-2xl overflow-hidden">
           <div className="grid lg:grid-cols-5">
             {/* Left Panel */}
             <div className="lg:col-span-2 bg-[#081B33] text-white p-10 lg:p-12">
@@ -111,7 +152,7 @@ const ContactSection = () => {
               <div className="mt-10 space-y-8">
                 {/* Phone */}
                 <div className="flex gap-4">
-                  <Phone className="text-[#F4B400] flex-shrink-0 mt-1" />
+                  <Phone className="text-[#F4B400] shrink-0 mt-1" />
 
                   <div>
                     <h4 className="font-semibold">Phone</h4>
@@ -127,16 +168,18 @@ const ContactSection = () => {
 
                 {/* Email */}
                 <div className="flex gap-4">
-                  <Mail className="text-[#F4B400] flex-shrink-0 mt-1" />
+                  <Mail className="text-[#F4B400] shrink-0 mt-1" />
 
                   <div>
                     <h4 className="font-semibold">Email</h4>
 
                     <a
                       href="mailto:perfectbuildingconstruction86@gmail.com"
-                      className="text-gray-300 hover:text-[#F4B400] transition break-all"
+                      className="text-gray-300 hover:text-[#F4B400] transition [overflow-wrap:anywhere]"
                     >
-                      perfectbuildingconstruction86@gmail.com
+                      perfectbuildingconstruction86@
+                      <wbr />
+                      gmail.com
                     </a>
                   </div>
                 </div>
@@ -144,7 +187,7 @@ const ContactSection = () => {
                 {/* Office Address */}
 
                 <div className="flex gap-4">
-                  <MapPin className="text-[#F4B400] flex-shrink-0 mt-1" />
+                  <MapPin className="text-[#F4B400] shrink-0 mt-1" />
 
                   <div>
                     <h4 className="font-semibold">Office Address</h4>
@@ -178,7 +221,7 @@ const ContactSection = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="border border-gray-300 rounded-xl px-5 py-4 focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition"
+                    className="border border-gray-300 dark:border-white/15 rounded-xl px-5 py-4 bg-gray-50 dark:bg-[#0A192F] text-[#081B33] dark:text-white dark:placeholder:text-slate-400 focus:bg-white dark:focus:bg-[#081B33] focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition"
                   />
 
                   <input
@@ -188,7 +231,7 @@ const ContactSection = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="border border-gray-300 rounded-xl px-5 py-4 focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition"
+                    className="border border-gray-300 dark:border-white/15 rounded-xl px-5 py-4 bg-gray-50 dark:bg-[#0A192F] text-[#081B33] dark:text-white dark:placeholder:text-slate-400 focus:bg-white dark:focus:bg-[#081B33] focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition"
                   />
                 </div>
                 <div className="grid md:grid-cols-2 gap-6">
@@ -199,7 +242,7 @@ const ContactSection = () => {
                     value={formData.phone}
                     onChange={handleChange}
                     required
-                    className="w-full border border-gray-300 rounded-xl px-5 py-4 bg-gray-50 hover:border-[#F4B400] focus:bg-white focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition-all duration-300"
+                    className="w-full border border-gray-300 dark:border-white/15 rounded-xl px-5 py-4 bg-gray-50 dark:bg-[#0A192F] text-[#081B33] dark:text-white dark:placeholder:text-slate-400 hover:border-[#F4B400] focus:bg-white dark:focus:bg-[#081B33] focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition-all duration-300"
                   />
 
                   <select
@@ -207,16 +250,13 @@ const ContactSection = () => {
                     value={formData.service}
                     onChange={handleChange}
                     required
-                    className="w-full border border-gray-300 rounded-xl px-5 py-4 bg-gray-50 hover:border-[#F4B400] focus:bg-white focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition-all duration-300"
+                    className="w-full border border-gray-300 dark:border-white/15 rounded-xl px-5 py-4 bg-gray-50 dark:bg-[#0A192F] text-[#081B33] dark:text-white dark:placeholder:text-slate-400 hover:border-[#F4B400] focus:bg-white dark:focus:bg-[#081B33] focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition-all duration-300"
                   >
                     <option value="">Select Service</option>
-                    <option>Residential Construction</option>
-                    <option>Commercial Construction</option>
-                    <option>Industrial Construction</option>
-                    <option>Architecture</option>
-                    <option>Interior Design</option>
-                    <option>Renovation</option>
-                    <option>Consultancy</option>
+                    {services.map(service => (
+                      <option key={service.id} value={service.title}>{service.title}</option>
+                    ))}
+                    <option value="Other">Other / General inquiry</option>
                   </select>
                 </div>
 
@@ -227,7 +267,7 @@ const ContactSection = () => {
                   value={formData.location}
                   onChange={handleChange}
                   required
-                  className="w-full border border-gray-300 rounded-xl px-5 py-4 bg-gray-50 hover:border-[#F4B400] focus:bg-white focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition-all duration-300"
+                  className="w-full border border-gray-300 dark:border-white/15 rounded-xl px-5 py-4 bg-gray-50 dark:bg-[#0A192F] text-[#081B33] dark:text-white dark:placeholder:text-slate-400 hover:border-[#F4B400] focus:bg-white dark:focus:bg-[#081B33] focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition-all duration-300"
                 />
 
                 <input
@@ -237,7 +277,7 @@ const ContactSection = () => {
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                  className="w-full border border-gray-300 rounded-xl px-5 py-4 bg-gray-50 hover:border-[#F4B400] focus:bg-white focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition-all duration-300"
+                  className="w-full border border-gray-300 dark:border-white/15 rounded-xl px-5 py-4 bg-gray-50 dark:bg-[#0A192F] text-[#081B33] dark:text-white dark:placeholder:text-slate-400 hover:border-[#F4B400] focus:bg-white dark:focus:bg-[#081B33] focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition-all duration-300"
                 />
 
                 <textarea
@@ -247,14 +287,17 @@ const ContactSection = () => {
                   value={formData.message}
                   onChange={handleChange}
                   required
-                  className="w-full border border-gray-300 rounded-xl px-5 py-4 resize-none focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition"
+                  className="w-full border border-gray-300 dark:border-white/15 rounded-xl px-5 py-4 bg-gray-50 dark:bg-[#0A192F] text-[#081B33] dark:text-white dark:placeholder:text-slate-400 resize-none focus:bg-white dark:focus:bg-[#081B33] focus:border-[#F4B400] focus:ring-2 focus:ring-[#F4B400]/30 outline-none transition"
                 />
                 {status && (
                   <div
                     className={`rounded-xl px-4 py-3 text-sm font-medium ${
                       status.includes("success")
-                        ? "bg-green-100 text-green-700 border border-green-200"
-                        : "bg-red-100 text-red-700 border border-red-200"
+                        ? "bg-green-100 text-green-700 border border-green-200 dark:bg-green-900/40 dark:text-green-200 dark:border-green-700/50"
+                        : status.includes("not configured") ||
+                            status.includes("Could not reach")
+                          ? "bg-amber-100 text-amber-800 border border-amber-200 dark:bg-amber-900/40 dark:text-amber-200 dark:border-amber-700/50"
+                          : "bg-red-100 text-red-700 border border-red-200 dark:bg-red-900/40 dark:text-red-200 dark:border-red-700/50"
                     }`}
                   >
                     {status}

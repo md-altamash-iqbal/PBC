@@ -1,90 +1,51 @@
-import { ChevronRight, Home } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import heroImage from "../../assets/hero/hero-bg1.png";
+import heroImage from "../../assets/contact/contact-bg.png";
 
 const ContactHero = () => {
   return (
-    <section className="relative h-[500px] lg:h-[560px] overflow-hidden bg-[#0B1F3A]">
+    <section
+      className="relative min-h-[340px] lg:min-h-[380px] bg-cover bg-center overflow-hidden flex items-center py-12 lg:py-14"
+      style={{
+        backgroundImage: `url(${heroImage})`,
+      }}
+    >
+      {/* Dark Overlay */}
+      <div className="absolute inset-0 bg-[#081B33]/75"></div>
 
-      {/* Background Image */}
-      <img
-        src={heroImage}
-        alt="Perfect Building Construction"
-        className="
-          absolute inset-0
-          w-full h-full
-          object-cover
-          object-center
-        "
-      />
-
-      {/* Dark Gradient Overlay */}
-      <div
-        className="
-          absolute inset-0
-          bg-gradient-to-r
-          from-[#0B1F3A]/65
-          via-[#0B1F3A]/50
-          to-[#0B1F3A]/10
-        "
-      />
-
-      {/* Subtle Blueprint Pattern */}
-      <div
-        className="absolute inset-0 opacity-[0.06] pointer-events-none"
-        style={{
-          backgroundImage:
-            "url('https://www.transparenttextures.com/patterns/graphy.png')",
-        }}
-      />
+      {/* Blueprint Pattern */}
+      <div className="absolute inset-0 opacity-10 pointer-events-none bg-blueprint"></div>
 
       {/* Content */}
-      <div className="relative z-10 h-full max-w-7xl mx-auto px-6 lg:px-8 flex items-center">
-
+      <div className="relative z-10 container-pbc h-full flex items-center">
         <div className="max-w-3xl text-white">
 
-          {/* Small Heading */}
-          <div className="flex items-center gap-3 mb-5">
-            <span className="w-10 h-[2px] bg-[#F4B400]" />
+          <p className="uppercase tracking-[4px] text-[#F4B400] font-semibold mb-5">
+            GET IN TOUCH
+          </p>
 
-            <span className="uppercase tracking-[3px] text-[#F4B400] font-semibold text-sm">
-              GET IN TOUCH
-            </span>
-          </div>
-
-          {/* Main Heading */}
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.08]">
-
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
             Let's Build Something
-
-            <span className="block text-[#F4B400]">
+            <br />
+            <span className="text-[#F4B400]">
               Extraordinary
-            </span>
-
+            </span>{" "}
             Together
-
           </h1>
 
-          {/* Description */}
-          <p className="mt-7 text-base md:text-lg text-gray-300 leading-8 max-w-2xl">
+          <p className="mt-4 text-sm sm:text-base text-gray-300 leading-7 max-w-2xl">
             Have a project in mind? We'd love to hear from you.
             Reach out for consultations, construction services,
             architectural planning, or any project inquiries.
           </p>
 
           {/* Breadcrumb */}
-          <div className="flex items-center gap-3 mt-8 text-sm">
+          <div className="flex items-center gap-3 mt-6 text-sm">
 
             <Link
               to="/"
-              className="
-                flex items-center gap-2
-                text-[#F4B400]
-                hover:text-white
-                transition-colors duration-300
-              "
+              className="text-[#F4B400] hover:text-white transition"
             >
-              <Home size={16} />
               Home
             </Link>
 
@@ -93,14 +54,13 @@ const ContactHero = () => {
               className="text-gray-400"
             />
 
-            <span className="text-white font-medium">
+            <span className="text-white">
               Contact Us
             </span>
 
           </div>
 
         </div>
-
       </div>
     </section>
   );

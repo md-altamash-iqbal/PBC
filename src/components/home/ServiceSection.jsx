@@ -1,53 +1,15 @@
-import {
-  PencilRuler,
-  Building2,
-  House,
-  HardHat,
-  Sofa,
-  Calculator,
-  ArrowRight,
-} from "lucide-react";
-
+import { useServices } from "../../context/useServices";
+import ServiceIcon from "../common/ServiceIcon";
+import ServiceNotice from "../common/ServiceNotice";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const services = [
-  {
-    icon: <PencilRuler size={42} strokeWidth={1.5} />,
-    title: "Architectural Consultancy",
-    desc: "Innovative designs that are functional, aesthetic and future ready.",
-  },
-  {
-    icon: <Building2 size={42} strokeWidth={1.5} />,
-    title: "Structural Design",
-    desc: "Safe, strong and cost-effective structural designs by experts.",
-  },
-  {
-    icon: <House size={42} strokeWidth={1.5} />,
-    title: "Construction Services",
-    desc: "Residential, commercial and industrial construction with quality.",
-  },
-  {
-    icon: <HardHat size={42} strokeWidth={1.5} />,
-    title: "Site Supervision",
-    desc: "Regular monitoring and quality checks to ensure perfect execution.",
-  },
-  {
-    icon: <Sofa size={42} strokeWidth={1.5} />,
-    title: "Interior Design",
-    desc: "Beautiful and functional interior spaces for homes and offices.",
-  },
-  {
-    icon: <Calculator size={42} strokeWidth={1.5} />,
-    title: "Cost Estimation",
-    desc: "Accurate estimation and budget planning for every project.",
-  },
-];
-
 const ServiceSection = () => {
+  const { services } = useServices();
   return (
-   <section className="pt-24 pb-36 bg-[#F8FAFC]">
+   <section className="py-20 lg:py-24 bg-[#F8FAFC] dark:bg-[#071120] transition-colors duration-200">
 
-      <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
+      <div className="container-pbc">
 
         {/* Heading */}
 
@@ -59,7 +21,7 @@ const ServiceSection = () => {
 
           </p>
 
-          <h2 className="text-5xl font-bold text-[#081B33] mt-3">
+          <h2 className="text-5xl font-bold text-[#081B33] dark:text-white mt-3">
 
             Our Construction & Consultancy Services
 
@@ -67,36 +29,37 @@ const ServiceSection = () => {
 
         </div>
 
-        {/* Cards */}
+        <ServiceNotice />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
 
-          {services.map((service, index) => (
+          {services.slice(0, 6).map((service) => (
 
-            <div
-              key={index}
-              className="group bg-white rounded-xl p-8 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-2"
+            <Link
+              key={service.id}
+              to={service.path}
+              className="group bg-white dark:bg-[#0F213B] rounded-xl p-8 shadow-md border border-transparent dark:border-white/10 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 block"
             >
 
               <div className="text-[#F4B400] mb-6 group-hover:scale-110 transition">
 
-                {service.icon}
+                <ServiceIcon name={service.iconName} size={42} strokeWidth={1.5} />
 
               </div>
 
-              <h3 className="text-lg font-bold text-[#081B33] leading-7">
+              <h3 className="text-lg font-bold text-[#081B33] dark:text-white leading-7">
 
                 {service.title}
 
               </h3>
 
-              <p className="text-gray-600 text-sm mt-4 leading-7">
+              <p className="text-gray-600 dark:text-slate-300 text-sm mt-4 leading-7">
 
-                {service.desc}
+                {service.shortDesc}
 
               </p>
 
-            </div>
+            </Link>
 
           ))}
 
@@ -108,9 +71,9 @@ const ServiceSection = () => {
 
           <Link 
           to='/services'
-          className="bg-[#081B33] hover:bg-[#F4B400] hover:text-[#081B33] transition-all text-white px-10 py-4 rounded-md flex items-center gap-3 font-semibold">
+          className="bg-[#081B33] dark:bg-[#F4B400] hover:bg-[#F4B400] dark:hover:bg-[#e6a700] hover:text-[#081B33] transition-all text-white dark:text-[#081B33] px-10 py-4 rounded-md flex items-center gap-3 font-semibold">
 
-            MORE ALL SERVICES
+            VIEW ALL SERVICES
 
             <ArrowRight size={18} />
 

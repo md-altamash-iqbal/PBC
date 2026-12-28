@@ -21,27 +21,27 @@ const milestones = [
   },
   {
     year: "2024",
-    title: "500+ Happy Clients",
+    title: "100+ Happy Clients",
     description:
       "Became one of the trusted construction companies by delivering projects on time and within budget.",
   },
 ];
 const Timeline = () => {
   return (
-    <section className="py-24 bg-[#F8FAFC]">
-      <div className="max-w-screen-xl mx-auto px-6">
+    <section className="py-20 lg:py-24 bg-[#F8FAFC] dark:bg-[#071120] transition-colors duration-200">
+      <div className="container-pbc">
         {/* Heading */}
         <div className="text-center mb-16">
           <p className="uppercase tracking-[4px] text-[#F4B400] font-semibold">
             OUR JOURNEY
           </p>
 
-          <h2 className="mt-4 text-4xl lg:text-5xl font-bold text-[#081B33]">
+          <h2 className="mt-4 text-4xl lg:text-5xl font-bold text-[#081B33] dark:text-white">
             Milestones That Define
             <span className="text-[#F4B400]"> Our Growth</span>
           </h2>
 
-          <p className="mt-6 text-gray-600 max-w-3xl mx-auto leading-8">
+          <p className="mt-6 text-gray-600 dark:text-slate-300 max-w-3xl mx-auto leading-8">
             Every project has strengthened our commitment to quality,
             innovation, and customer satisfaction. Here's how our journey has
             evolved over the years.
@@ -67,14 +67,14 @@ const Timeline = () => {
                 </h3>
 
                 {/* Card */}
-                <div className="mt-6 bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col min-h-[300px]">
-                  <h4 className="text-xl font-bold text-[#081B33]">
+                <div className="mt-6 bg-white dark:bg-[#0F213B] border border-transparent dark:border-white/10 rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col min-h-[300px]">
+                  <h4 className="text-xl font-bold text-[#081B33] dark:text-white">
                     {item.title}
                   </h4>
 
                   <div className="w-14 h-1 bg-[#F4B400] rounded-full mt-4 mx-auto"></div>
 
-                  <p className="mt-5 text-gray-600 leading-7 flex-1">
+                  <p className="mt-5 text-gray-600 dark:text-slate-300 leading-7 flex-1">
                     {item.description}
                   </p>
                 </div>

@@ -5,24 +5,19 @@ import heroImage from "../../assets/projects/Bg-hero.png";
 
 const ProjectHero = () => {
   return (
-  <section className="relative h-[600px]">
-  <img
-    src={heroImage}
-    className="absolute inset-0 w-full h-full object-contain bg-[#081B33]"
-  />
-
+  <section className="relative min-h-[340px] lg:min-h-[380px] overflow-hidden bg-[#081B33] flex items-center py-12 lg:py-14">
       {/* Background Image */}
       <img
         src={heroImage}
         alt="Perfect Building Construction Projects"
-       className="absolute inset-0 w-full h-full object-cover object-[85%_center]"
+        className="absolute inset-0 w-full h-full object-cover object-[85%_center]"
       />
 
       {/* Left Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#081B33]/55 via-[#081B33]/55 to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-r from-[#081B33]/95 via-[#081B33]/80 to-transparent" />
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto h-full px-6 lg:px-8 flex items-center">
+      <div className="relative z-10 container-pbc h-full flex items-center">
         <div className="max-w-xl">
 
           {/* Small Heading */}
@@ -34,7 +29,7 @@ const ProjectHero = () => {
           </div>
 
           {/* Heading */}
-          <h1 className="text-5xl lg:text-6xl font-bold leading-tight text-white">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
             Our Completed
             <span className="block text-[#F4B400]">
               Projects
@@ -42,14 +37,14 @@ const ProjectHero = () => {
           </h1>
 
           {/* Description */}
-          <p className="mt-6 text-lg text-gray-300 leading-8">
+          <p className="mt-4 text-sm sm:text-base text-gray-300 leading-7">
             We take pride in delivering high-quality residential,
             commercial, and architectural projects that stand the test
             of time with exceptional craftsmanship and innovation.
           </p>
 
           {/* Breadcrumb */}
-          <div className="flex items-center gap-3 mt-10 text-white">
+          <div className="flex items-center gap-3 mt-6 text-sm text-white">
 
             <Link
               to="/"

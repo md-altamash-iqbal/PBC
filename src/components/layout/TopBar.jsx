@@ -3,8 +3,8 @@ import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 
 function TopBar() {
   return (
-    <div className="bg-[#081B33] text-white text-[13px]">
-      <div className="w-full px-12 h-9 flex items-center justify-between">
+    <div className="bg-[#081B33] dark:bg-[#050D1A] text-white text-[13px] border-b border-transparent dark:border-white/10">
+      <div className="container-pbc h-10 flex items-center justify-between">
 
         {/* Left */}
         <div className="hidden lg:flex items-center divide-x divide-white/20">

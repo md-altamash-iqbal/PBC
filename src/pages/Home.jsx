@@ -4,6 +4,7 @@ import AboutSection from "../components/home/AboutSection";
 import ServiceSection from "../components/home/ServiceSection";
 import ProjectSection from "../components/home/ProjectSection";
 import ProcessSection from "../components/home/ProcessSection";
+import ProjectCTA from "../components/projects/ProjectCTA";
 
 const Home = () => {
   return (
@@ -14,6 +15,7 @@ const Home = () => {
       <ServiceSection />
       <ProjectSection />
       <ProcessSection />
+      <ProjectCTA />
     </>
   );
 };

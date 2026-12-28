@@ -13,7 +13,7 @@ const CTASection = () => {
       {/* Overlay */}
       <div className="absolute inset-0 bg-[#081B33]/85"></div>
 
-      <div className="relative max-w-screen-xl mx-auto px-6">
+      <div className="relative container-pbc">
 
         <div className="text-center text-white">
 
@@ -70,22 +70,22 @@ const CTASection = () => {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mt-24">
 
           <div className="text-center">
-            <h3 className="text-5xl font-bold text-[#F4B400]">500+</h3>
+            <h3 className="text-5xl font-bold text-[#F4B400]">50+</h3>
             <p className="mt-3 text-gray-300">Projects Completed</p>
           </div>
 
           <div className="text-center">
-            <h3 className="text-5xl font-bold text-[#F4B400]">20+</h3>
+            <h3 className="text-5xl font-bold text-[#F4B400]">5+</h3>
             <p className="mt-3 text-gray-300">Years Experience</p>
           </div>
 
           <div className="text-center">
-            <h3 className="text-5xl font-bold text-[#F4B400]">300+</h3>
+            <h3 className="text-5xl font-bold text-[#F4B400]">100+</h3>
             <p className="mt-3 text-gray-300">Happy Clients</p>
           </div>
 
           <div className="text-center">
-            <h3 className="text-5xl font-bold text-[#F4B400]">50+</h3>
+            <h3 className="text-5xl font-bold text-[#F4B400]">10+</h3>
             <p className="mt-3 text-gray-300">Expert Engineers</p>
           </div>
 

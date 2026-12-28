@@ -1,3 +1,4 @@
+import { useServices } from "../../context/useServices";
 import { Link } from "react-router-dom";
 import logo from "../../assets/Logo.png";
 import {
@@ -19,15 +20,8 @@ const quickLinks = [
   { name: "Services", path: "/services" },
   { name: "Projects", path: "/projects" },
   { name: "Gallery", path: "/gallery" },
+  { name: "Get a Quote", path: "/quote" },
   { name: "Contact", path: "/contact" },
-];
-
-const services = [
-  "Construction",
-  "Architecture",
-  "Interior Design",
-  "Renovation",
-  "Consultancy",
 ];
 
 const socialLinks = [
@@ -49,9 +43,10 @@ const socialLinks = [
 ];
 
 const Footer = () => {
+  const { services } = useServices();
   return (
-    <footer className="bg-[#081B33] text-white">
-      <div className="w-full mx-auto px-6 lg:px-8 py-10">
+    <footer className="bg-[#081B33] dark:bg-[#050D1A] text-white border-t border-transparent dark:border-white/10">
+      <div className="container-pbc pt-14 pb-8">
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
 
@@ -61,7 +56,7 @@ const Footer = () => {
               <img
                 src={logo}
                 alt="Perfect Building Construction"
-                className="h-16 w-auto"
+                className="h-14 w-auto bg-white rounded-lg p-1.5"
               />
 
               <div>
@@ -125,12 +120,16 @@ const Footer = () => {
             </h3>
 
             <ul className="space-y-3">
-              {services.map((service) => (
-                <li key={service}>
-                  <span className="flex items-center gap-2 text-sm text-gray-300 hover:text-[#F4B400] transition-all duration-300 hover:translate-x-1 cursor-default">
+              {!services.length && <li><Link to="/services">View services</Link></li>}
+                {services.map((service) => (
+                <li key={service.id}>
+                  <Link
+                    to={service.path}
+                    className="flex items-center gap-2 text-sm text-gray-300 hover:text-[#F4B400] transition-all duration-300 hover:translate-x-1"
+                  >
                     <ChevronRight size={15} />
-                    {service}
-                  </span>
+                    {service.title}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -155,12 +154,14 @@ const Footer = () => {
               </div>
 
               <div className="flex gap-3">
-                <Mail size={18} className="text-[#F4B400] mt-1" />
+                <Mail size={18} className="text-[#F4B400] shrink-0 mt-1" />
                 <a
                   href="mailto:perfectbuildingconstruction86@gmail.com"
-                  className="text-gray-300 hover:text-[#F4B400] break-all"
+                  className="text-gray-300 hover:text-[#F4B400] [overflow-wrap:anywhere]"
                 >
-                  perfectbuildingconstruction86@gmail.com
+                  perfectbuildingconstruction86@
+                  <wbr />
+                  gmail.com
                 </a>
               </div>
 

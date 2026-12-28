@@ -1,15 +1,19 @@
 import ProjectCard from "./ProjectCard";
 import { Link } from "react-router-dom";
-import { projects } from "../../data/projects";
+import useProjects from "../projects/useProjects";
+import { recentCompleted } from "../projects/catalog";
+import ProjectNotice from "../projects/ProjectNotice";
 
 
 const ProjectSection = () => {
+  const catalog = useProjects();
+  const completed = recentCompleted(catalog.projects);
   return (
-    <section className="py-24 bg-[#081B33]">
-      <div className="max-w-screen-2xl mx-auto px-6 lg:px-12">
+    <section className="py-20 lg:py-24 bg-[#081B33] dark:bg-[#050D1A] transition-colors duration-200">
+      <div className="container-pbc">
         {/* Heading */}
 
-        <div className="flex flex-col lg:flex-row justify-between items-center mb-12">
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-12 gap-6">
           <div>
             <p className="uppercase tracking-[3px] text-[#F4B400] font-semibold">
               OUR PROJECTS
@@ -28,10 +32,12 @@ const ProjectSection = () => {
           </Link>
         </div>
 
-        {/* Cards */}
+        <div className="text-white">
+          <ProjectNotice {...catalog} empty={!completed.length && "No completed projects yet."} />
+        </div>
 
-        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8">
-          {projects.slice(0, 4).map((project) => (
+        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-7">
+          {completed.map((project) => (
             <ProjectCard
               key={project.id}
               image={project.image}
