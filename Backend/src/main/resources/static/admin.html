@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PBC | Operations</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#132640;font:15px/1.5 "Segoe UI",sans-serif}
+header{background:#081b33;color:white;padding:18px 6%;display:flex;align-items:center;gap:18px}
+header b{font-size:22px;border-left:5px solid #f4b400;padding-left:12px}header button{margin-left:auto}
+button,input,select,textarea{font:inherit;padding:10px 14px;border-radius:7px;border:1px solid #ced6e1;background:white;color:inherit}
+button{cursor:pointer;font-weight:600;color:#102642}button:hover{border-color:#d09a00;background:#fff6db}
+button.primary,button.active{background:#ffc22b;border-color:#ffc22b}
+main{width:min(1140px,90%);margin:42px auto}form,article,.metric{background:white;padding:22px;border-radius:12px;border:1px solid #e1e6ec}
+form{max-width:440px;margin:10vh auto}h1,h2,h3,p{margin:0 0 12px}small,p{color:#576883}input,textarea{width:100%;margin:5px 0 16px}
+#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.metric strong{display:block;font-size:30px}nav,.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}
+article{margin:12px 0;overflow-wrap:anywhere}article p{white-space:pre-wrap}.actions{margin:12px 0 0}
+#message{position:sticky;top:0;background:#ffe9db;color:#973709;border-radius:8px;z-index:2}#message:not(:empty){padding:12px}
+dialog{border:0;border-radius:14px;padding:0;width:min(540px,95vw);color:inherit}dialog form{margin:0;max-width:none}dialog::backdrop{background:#081b3377}
+</style></head><body>
+<header><b>PBC</b> Perfect Building Construction <button hidden id="logout">Sign out</button></header>
+<main><p id="message" role="alert"></p>
+<form id="login"><h1>Admin sign-in</h1><p>Review inquiries, quotes and catalog entries.</p>
+<label>Username<input name="username" value="admin" required autocomplete="username"></label>
+<label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+<button class="primary">Sign in</button></form>
+<section id="desk" hidden><h1>Operations</h1><div id="metrics"></div><nav></nav><div id="list"></div></section>
+<dialog><form id="edit"><h2>Catalog entry</h2><div id="fields"></div><p id="issue" role="alert"></p><button class="primary">Save</button> <button type="button" id="cancel">Cancel</button></form></dialog></main>
+<script>
+const $=s=>document.querySelector(s), apiPath='/api/v1/';
+let token='', current='inquiries', timer, generation=0;
+const statuses={inquiries:['NEW','CONTACTED','CLOSED'],quotes:['PENDING_REVIEW','IN_PROGRESS','QUOTED','ACCEPTED','DECLINED']};
+const schema={projects:['title','category','location','area','completionYear','imageUrl','status','description','highlights'],
+ services:['title','slug','iconName','shortDesc','details','deliverables']};
+function element(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
+function error(e){$('#message').textContent=e.message}
+function action(label,fn){
+ const button=element('button',label);
+ button.onclick=async()=>{button.disabled=true;try{await fn()}catch(e){error(e)}finally{button.disabled=false}};
+ return button;
+}
+function logout(){
+ clearTimeout(timer);token='';generation++;$('dialog').close();$('#login').hidden=false;
+ $('#desk').hidden=$('#logout').hidden=true;$('#list').replaceChildren();$('#metrics').replaceChildren();
+ $('#fields').replaceChildren();$('#message').textContent='';$('#login').reset();
+}
+async function api(path,method='GET',body){
+ const headers=token?{Authorization:'Bearer '+token}:{};
+ if(body)headers['Content-Type']='application/json';
+ const r=await fetch(path.startsWith('/uploads/')?path:apiPath+path,{method,headers,body:JSON.stringify(body)});
+ if(r.status===401 && token){logout();throw Error('Session expired. Sign in again.')}
+ if(!r.ok)throw Error((await r.json().catch(()=>({}))).error||'Request failed ('+r.status+')');
+ if(path.startsWith('/uploads/'))return r.blob();
+ if(r.status!==204)return r.json();
+}
+$('#logout').onclick=logout;
+$('#login').onsubmit=async e=>{
+ e.preventDefault();
+ try{
+ const data=await api('auth/login','POST',Object.fromEntries(new FormData(e.target)));
+ token=data.accessToken;e.target.reset();$('#login').hidden=true;$('#desk').hidden=$('#logout').hidden=false;
+ timer=setTimeout(logout,data.expiresIn*1000);await load('inquiries');
+ }catch(ex){error(ex)}
+};
+async function load(view){
+ const version=++generation;current=view;$('#message').textContent='';
+ const nav=$('nav'), list=$('#list');list.replaceChildren(element('p','Loading…'));nav.replaceChildren();
+ for(const key of ['inquiries','quotes','projects','services','ai/history']){
+ const tab=action(key==='ai/history'?'Advisor history':key[0].toUpperCase()+key.slice(1),()=>load(key));
+ if(key===view)tab.className='active';nav.append(tab);
+ }
+ if(schema[view])nav.append(action('+ Add entry',()=>editor(view,{})));
+ const [metrics,rows]=await Promise.all([api('admin/dashboard'),api(view)]);
+ if(version!==generation)return;
+ $('#metrics').replaceChildren();
+ for(const [label,key] of [['New inquiries','newInquiries'],['Pending quotes','pendingQuotes'],['Projects','projects'],['Services','services']]){
+ const card=element('div',label);card.className='metric';card.append(element('strong',metrics[key]));$('#metrics').append(card);
+ }
+ list.replaceChildren();
+ if(!rows.length)list.append(element('p','No records yet.'));
+ for(const row of rows){
+ const card=element('article','');card.append(element('small','#'+row.id+' · '+(row.createdAt?new Date(row.createdAt).toLocaleString():view)),
+ element('h3',row.title||row.name||row.mode));
+ for(const key of ['email','phone','subject','service','location','area','budget','areaSqFt','projectType','message','description','shortDesc','prompt','response','provider']){
+ if(row[key])card.append(element('p',key+' — '+row[key]));
+ }
+ const buttons=element('div','');buttons.className='actions';
+ if(statuses[view]){
+ const select=element('select','');select.setAttribute('aria-label','Status for '+row.id);
+ for(const status of statuses[view])select.add(new Option(status,status,false,status===row.status));
+ buttons.append(select,action('Save status',async()=>{await api('admin/'+view+'/'+row.id+'/status','PATCH',{status:select.value});await load(view)}));
+ for(const path of row.attachmentPaths||[]){
+ if(!/^\/uploads\/[\w.-]+$/.test(path))continue;
+ buttons.append(action('Download '+(buttons.children.length-1),async()=>{
+ const file=await api(path);const link=element('a','');link.href=URL.createObjectURL(file);link.download=path.split('/').pop();link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+ }));
+ }
+ }else if(schema[view]){
+ buttons.append(action('Edit',()=>editor(view,row)),action('Delete',async()=>{
+ if(confirm('Delete '+row.title+'?')){await api(view+'/'+row.id,'DELETE');await load(view)}
+ }));
+ }
+ card.append(buttons);list.append(card);
+ }
+}
+$('#cancel').onclick=()=>$('dialog').close();
+function editor(view,row){
+ const fields=$('#fields');fields.replaceChildren();$('#issue').textContent='';
+ for(const key of schema[view]){
+ const multi=['highlights','deliverables'].includes(key);
+ const label=element('label',key+(multi?' (one per line)':''));
+ const input=element(multi||['description','details'].includes(key)?'textarea':'input','');
+ input.name=key;input.required=['title','slug','area','category','location'].includes(key);
+ input.value=multi?(row[key]||[]).join('\n'):row[key]??(key==='status'?'Completed':'');
+ label.append(input);fields.append(label);
+ }
+ $('#edit').onsubmit=async e=>{
+ e.preventDefault();const data=Object.fromEntries(new FormData(e.target));
+ for(const key of ['highlights','deliverables'])if(key in data)data[key]=data[key].split('\n').map(s=>s.trim()).filter(Boolean);
+ try{await api(view+(row.id?'/'+row.id:''),row.id?'PUT':'POST',data);$('dialog').close();await load(view)}
+ catch(ex){$('#issue').textContent=ex.message}
+ };
+ $('dialog').showModal();
+}
+</script></body></html>
