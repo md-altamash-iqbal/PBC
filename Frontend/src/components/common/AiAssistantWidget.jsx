@@ -87,7 +87,7 @@ const AiAssistantWidget = () => {
         ...prev,
         {
           role: "assistant",
-          text: "Could not reach the Spring Boot backend at http://localhost:8080. Start the backend server or call us at +91 92294 51145.",
+          text: "The construction advisor is temporarily unavailable. Please try again shortly or use our contact page.",
           provider: "OFFLINE",
         },
       ]);
@@ -115,7 +115,7 @@ const AiAssistantWidget = () => {
       setEstimateResult(data);
     } catch {
       setEstimateError(
-        "Backend unreachable at http://localhost:8080. Make sure the Spring Boot server is running.",
+        "The cost estimator is temporarily unavailable. Please try again shortly.",
       );
     } finally {
       setEstimateLoading(false);
